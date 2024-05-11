@@ -84,45 +84,11 @@ namespace SELENE_STUDIO.Data
                 LockoutEnabled = true,
             };
 
-            var user = new RegUser
-            {
-                Id = "2",
-                UserName = "user@example.com",
-                NormalizedUserName = "USER@EXAMPLE.COM",
-                Email = "user@example.com",
-                NormalizedEmail = "USER@EXAMPLE.COM",
-                FirstName = "Test",
-                LastName = "User",
-                Address = "Test",
-                PhoneNumber = "123456789",
-                EmailConfirmed = true,
-                LockoutEnabled = true,
-
-            };
-
             var passwordHasher = new PasswordHasher<RegUser>();
             admin.PasswordHash = passwordHasher.HashPassword(admin, "REMOVED_ADMIN_PASSWORD");
-            user.PasswordHash = passwordHasher.HashPassword(user, "REMOVED_USER_PASSWORD");
 
             modelBuilder.Entity<RegUser>().HasData(admin);
-            modelBuilder.Entity<RegUser>().HasData(user);
 
-            modelBuilder.Entity<IdentityRole>().HasData(new IdentityRole
-            {
-                Id = "2",
-                Name = "User",
-                NormalizedName = "USER"
-            });
-
-
-            // Assign user role to user
-            modelBuilder.Entity<IdentityUserRole<string>>().HasData(new IdentityUserRole<string>
-            {
-                RoleId = "2", // Assuming the role ID for "User" is "2"
-                UserId = "2" // Assuming the user ID for "user@example.com" is "2"
-            });
-
-            // Assign admin role to admin user
             modelBuilder.Entity<IdentityUserRole<string>>().HasData(new IdentityUserRole<string>
             {
                 RoleId = "1",
