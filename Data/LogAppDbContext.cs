@@ -71,14 +71,20 @@ namespace SELENE_STUDIO.Data
                 NormalizedName = "ADMIN"
             });
 
-            // Seed admin user
+            // Seed admin user. Without SEED_ADMIN_EMAIL it gets a placeholder address
+            var adminEmail = Environment.GetEnvironmentVariable("SEED_ADMIN_EMAIL");
+            if (string.IsNullOrEmpty(adminEmail))
+            {
+                adminEmail = "admin@example.com";
+            }
+
             var admin = new RegUser
             {
                 Id = "1",
-                UserName = "admin@example.com",
-                NormalizedUserName = "ADMIN@EXAMPLE.COM",
-                Email = "admin@example.com",
-                NormalizedEmail = "ADMIN@EXAMPLE.COM",
+                UserName = adminEmail,
+                NormalizedUserName = adminEmail.ToUpperInvariant(),
+                Email = adminEmail,
+                NormalizedEmail = adminEmail.ToUpperInvariant(),
                 EmailConfirmed = true,
                 Role = "Admin",
                 LockoutEnabled = true,
@@ -334,7 +340,7 @@ namespace SELENE_STUDIO.Data
             {
                 AdminId = 1,
                 Name = "Administrator",
-                Email = "admin@example.com"
+                Email = adminEmail
             });
         }
         private string GetEnumDisplayName(Enum value)
