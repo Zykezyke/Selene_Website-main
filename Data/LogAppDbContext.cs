@@ -84,8 +84,15 @@ namespace SELENE_STUDIO.Data
                 LockoutEnabled = true,
             };
 
+            // Without SEED_ADMIN_PASSWORD, the admin gets a random password that nobody knows
+            var adminPassword = Environment.GetEnvironmentVariable("SEED_ADMIN_PASSWORD");
+            if (string.IsNullOrEmpty(adminPassword))
+            {
+                adminPassword = Guid.NewGuid().ToString();
+            }
+
             var passwordHasher = new PasswordHasher<RegUser>();
-            admin.PasswordHash = passwordHasher.HashPassword(admin, "REMOVED_ADMIN_PASSWORD");
+            admin.PasswordHash = passwordHasher.HashPassword(admin, adminPassword);
 
             modelBuilder.Entity<RegUser>().HasData(admin);
 
